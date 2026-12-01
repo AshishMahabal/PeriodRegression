@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data and run outputs (see README, "Data")
+reproduction_data/
+reproduction_outputs/
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.parquet
+*.pt
+*.pth
+*.ckpt
+*.out
+*.log
+
+# Third-party file that is not redistributed here (see baselines/README.md)
+baselines/claytor/model_published.py
+
+# OS
+.DS_Store
