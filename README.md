@@ -33,6 +33,24 @@ folds real stars tighter than the retrained models. The same image
 and network transfer to **video repetition counting**, **Kepler stars**, **tide gauges** and
 **circadian gene expression**.
 
+## Examples
+
+<div align="center">
+<img src="assets/examples.png" width="100%" alt="Three real TESS recordings: light curve, dm-dt image, network output and fold at the predicted period">
+</div>
+
+Three real TESS recordings from the hold-out set: a pulsating star, a detached eclipsing binary
+and a contact eclipsing binary, picked per class by the same fixed rule as the paper's gallery.
+From left to right:
+
+1. **Light curve.** One 27-day sector, coloured by observation time.
+2. **dm-dt image.** All pairs of observations. Triangles mark P, 2P and 3P of the predicted
+   period, and the bands of the image sit at these lags.
+3. **Network output.** The distribution over the period, with the final predicted period (solid)
+   and the reference period (dashed).
+4. **Fold.** The light curve folded at the predicted period. θ is the phase dispersion at the
+   predicted period and θ<sub>ref</sub> at the reference period; lower means a tighter fold.
+
 ## Highlights
 
 - **Grid-free.** No stage folds the data at, or scores it against, a set of trial periods. The
