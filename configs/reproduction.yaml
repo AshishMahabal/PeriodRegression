@@ -1,0 +1,5 @@
+# Roots used by dmdt_period/paths.py. The environment variables DMDT_DATA_ROOT and
+# DMDT_OUTPUT_ROOT take precedence. Relative paths are resolved against the release root.
+roots:
+  data_root: reproduction_data
+  output_root: reproduction_outputs

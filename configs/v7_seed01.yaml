@@ -1,0 +1,124 @@
+experiment:
+  name: v7_seed01
+  output_dir: ${output_root}
+  device: auto
+  seed: 1
+dataloader:
+  h5_path: ${data_root}/synth_tess_v7.h5
+  cache_h5_path: ${data_root}/cache_model8_v3_wavmean_ls27_synthv7.h5
+  base_hist: density+wavelet_weighted
+  ch1_power: 0.5174993885102412
+  exclude_classes:
+  - YSO
+  dmdt:
+    dt_min: 0.007
+    dt_max: 27.0
+    n_dt_bins: 128
+    dt_scale: log
+    dm_min: -4.0
+    dm_max: 4.0
+    n_dm_bins: 64
+    max_points: 2000
+  wavelet:
+    enabled: false
+    n_scales: 31
+    a_min: 2.0
+    a_max: 64.0
+    w0: 6.0
+    norm: max
+    precomputed: false
+  ls:
+    n_freq: 512
+    period_min: 0.007
+    period_max: 27.0
+  train_frac: 0.8
+  val_frac: 0.1
+  seed: 42
+  normalize_mag: true
+  hist_norm: density
+  log_period: true
+  batch_size: 512
+  num_workers: 8
+  pin_memory: true
+  prefetch_factor: 4
+  cache_in_memory: true
+  load_raw_lc: false
+  pdm_max_points: 512
+model:
+  n_dm_bins: 64
+  n_dt_bins: 128
+  dt_max: 27.0
+  dt_min: 0.007
+  dt_log: true
+  in_channels: 2
+  input_batchnorm: true
+  stem_channels: 64
+  wavelet_frontend: false
+  wav_n_scales: 31
+  wav_a_min: 2.0
+  wav_a_max: 64.0
+  wav_w0: 6.0
+  wav_norm: max
+  patch_dm: 4
+  patch_dt: 8
+  embed_dim: 256
+  depth: 8
+  n_heads: 8
+  ffn_ratio: 4
+  drop_path_rate: 0.22547320848090988
+  embedding_dim: 64
+  dropout: 0.2178084094539198
+  head_type: hlgauss
+  hl_num_bins: 224
+  hl_lo: -2.1549
+  hl_hi: 1.4728
+  hl_sigma_bins: 2.3931702652010856
+  num_classes: 10
+  ls_n_freq: 512
+  ls_patch_size: 16
+  ls_embed_dim: 128
+  ls_depth: 3
+  ls_n_heads: 4
+  ls_drop_path: 0.05
+  ls_period_min: 0.007
+  ls_period_max: 27.0
+loss:
+  lambda_period: 1.0
+  lambda_contrastive: 0.11681090921216652
+  lambda_aux: 0.21531931688818595
+  lambda_harmonic: 0.0
+  lambda_pdm: 0.0
+  period_loss: hlgauss
+  period_delta: 0.2
+  supcon_temperature: 0.0720649356689144
+  label_smoothing: 0.10202781881814861
+  pdm_n_bins: 10
+  pdm_bin_sigma: 0.05
+  pdm_eps: 1.0e-06
+  pdm_log10_period_min: -2.1549
+  pdm_log10_period_max: 1.4728
+training:
+  epochs: 140
+  grad_clip: 5.0
+  warmup_epochs: 5
+  allow_tf32: true
+  cudnn_benchmark: true
+  compile_model: false
+  mae_pretrained_path: null
+  optimizer:
+    name: AdamW
+    lr: 0.0010285504546931829
+    weight_decay: 0.01702340410945496
+    betas:
+    - 0.9
+    - 0.99
+  scheduler:
+    name: CosineAnnealingWarmRestarts
+    eta_min: 2.175126094707653e-06
+    T_0: 33
+    T_mult: 1
+checkpoint:
+  save_every: 200
+  patience: 0
+  monitor: val/mae_log
+  mode: min
