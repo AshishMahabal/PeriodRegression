@@ -1,0 +1,8 @@
+{
+ "tau_up": 0.5,
+ "allow_up": true,
+ "tau_down": 0.25,
+ "snr_min": 1.0,
+ "F_up_min": 100.0,
+ "F_down_max": 1.5
+}
