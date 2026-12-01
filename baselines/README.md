@@ -1,13 +1,13 @@
 # Retrained published estimators
 
-These scripts retrain published learned period estimators from scratch on the same TESS
+These scripts retrain published learned period estimators from scratch on the same
 corpus, split and target range as the dm-dt model (Appendix K of the paper).
 
 | Path | Method |
 |---|---|
-| `build_binned.py` | 10-minute binned light curves shared by the sequence baselines |
+| `build_binned.py` | 10-minute binned series shared by the sequence baselines |
 | `seqbase/train_seq.py` | Blancato et al. (2022) 1-D CNN and Kamai & Perets (2025) LightPred |
-| `claytor/` | Claytor et al. (2022) CNN on light-curve maps |
+| `claytor/` | Claytor et al. (2022) CNN on image maps of the series |
 | `summarize.py` | Collects the scores of every baseline into one table |
 
 ## Third-party code

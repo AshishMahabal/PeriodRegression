@@ -12,7 +12,7 @@
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776ab.svg)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.5-ee4c2c.svg)
 
-<img src="assets/dmdt_cepheid.png" width="62%" alt="dm-dt image of a Cepheid">
+<img src="assets/dmdt_example.png" width="62%" alt="dm-dt image of a periodic series">
 
 *Every pair of observations contributes one point (Δt, Δm). At lags that are multiples of the
 period, Δm contracts and the image shows bands. Changing the period shifts the bands along the
@@ -29,26 +29,25 @@ the data and the best one wins, so the answer is limited by the grid. We regress
 **directly** from a pairwise **dm-dt image** of the observations, which never scores a trial
 period. A convolutional-transformer network trained only on synthetic signals with exact
 periods beats periodograms and retrained published learned estimators on synthetic data, and
-folds real stars tighter than the retrained models. The same image
-and network transfer to **video repetition counting**, **Kepler stars**, **tide gauges** and
-**circadian gene expression**.
+folds real recordings tighter than the retrained models. The same image and network transfer
+to **video repetition counting**, a **second survey of irregular recordings**, **tide gauges**
+and **circadian gene expression**.
 
 ## Examples
 
 <div align="center">
-<img src="assets/examples.png" width="100%" alt="Three real TESS recordings: light curve, dm-dt image, network output and fold at the predicted period">
+<img src="assets/examples.png" width="100%" alt="Three real recordings: series, dm-dt image, network output and fold at the predicted period">
 </div>
 
-Three real TESS recordings from the hold-out set: a pulsating star, a detached eclipsing binary
-and a contact eclipsing binary, picked per class by the same fixed rule as the paper's gallery.
-From left to right:
+Three real recordings from the hold-out set, from three different classes, picked by the same
+fixed rule as the paper's gallery. From left to right:
 
-1. **Light curve.** One 27-day sector, coloured by observation time.
+1. **Series.** One irregularly sampled 27-day recording, coloured by observation time.
 2. **dm-dt image.** All pairs of observations. Triangles mark P, 2P and 3P of the predicted
    period, and the bands of the image sit at these lags.
 3. **Network output.** The distribution over the period, with the final predicted period (solid)
    and the reference period (dashed).
-4. **Fold.** The light curve folded at the predicted period. θ is the phase dispersion at the
+4. **Fold.** The series folded at the predicted period. θ is the phase dispersion at the
    predicted period and θ<sub>ref</sub> at the reference period; lower means a tighter fold.
 
 ## Highlights
@@ -56,11 +55,11 @@ From left to right:
 - **Grid-free.** No stage folds the data at, or scores it against, a set of trial periods. The
   network outputs a distribution over log period, and a short second stage only checks whether
   a small multiple or fraction of the estimate fits better.
-- **Accurate.** On synthetic TESS light curves the model places **94.2%** of periods within 10%
+- **Accurate.** On synthetic irregularly sampled series the model places **94.2%** of periods within 10%
   of the truth, against **59.9%** for a Lomb-Scargle periodogram and **88.5%** for the best
   retrained published model.
-- **Tighter folds on real stars.** On real TESS recordings, where no true period exists, the
-  refined period folds the light curve tighter than the reference period for **59.7%** of the
+- **Tighter folds on real data.** On real recordings, where no true period exists, the
+  refined period folds the series tighter than the reference period for **59.7%** of the
   recordings the reference folds, and for **82.8%** of those on the reference harmonic.
 - **Reads the right evidence.** Attribution and deletion experiments show that the prediction
   relies on the band regions of the image. Shuffling the time order drops accuracy from 0.945
@@ -93,10 +92,11 @@ From left to right:
 
 ## Results
 
-### TESS light curves
+### Irregularly sampled series (primary benchmark)
 
-Synthetic: 14,742 test series from templates never seen in training. Real: 68,990 TESS
-recordings, with a hold-out of 6,753 that no part of the synthetic generator used. Means ±
+Synthetic: 14,742 test series from templates never seen in training. Real: 68,990 recordings
+from a public time-domain survey, with a hold-out of 6,753 that no part of the synthetic
+generator used. Means ±
 s.d. over three seeds. Retrained published models use one seed.
 
 | Method | Synthetic w10 ↑ | Synthetic MAE ↓ | Real fold win ↑ | Real agreement |
@@ -112,7 +112,7 @@ s.d. over three seeds. Retrained published models use one seed.
 
 - **w10**: fraction of periods within 10% of the truth. **MAE**: mean absolute error in log₁₀ P.
 - **Fold win**: among hold-out recordings that the reference period folds (θ < 0.7, 4,161
-  stars), the fraction where the refined period lies within 10% of the reference and folds
+  recordings), the fraction where the refined period lies within 10% of the reference and folds
   tighter.
 - **Real agreement**: fraction within 10% of the reference period. The reference periods are
   the highest Lomb-Scargle peak of each recording, so this column rewards reproducing a
@@ -124,17 +124,18 @@ The same image and network, applied without a domain-specific architecture.
 
 | Data | Measure | dm-dt | Best other |
 |---|---|:---:|:---:|
-| Kepler, 90 d | fold win ↑ | **0.852** | 0.688 (LS) |
-| Kepler, 25% of points | fold win ↑ | **0.753** | 0.652 (LS) |
-| Kepler, first 27 d | fold win ↑ | 0.184 | 0.172 (LS) |
+| Survey 2, 90 d | fold win ↑ | **0.852** | 0.688 (LS) |
+| Survey 2, 25% of points | fold win ↑ | **0.753** | 0.652 (LS) |
+| Survey 2, first 27 d | fold win ↑ | 0.184 | 0.172 (LS) |
 | Tides, 60 d | tighter / looser vs. LS | **1,017** / 752 | |
 | Tides, 60 d | tighter / looser vs. harmonic LS | **770** / 731 | |
 | Circadian (TimeTrial), 2 h | ROC-AUC ↑ | **0.966** | 0.931 (ARSER) |
 | QUVA (video) | MAE ↓ / OBO ↑ | **0.311** / **0.563** | 0.495 / 0.250 |
 | UCFRep (video) | MAE ↓ / OBO ↑ | 0.608 / **0.457** | **0.461** / 0.333 |
 
-Kepler is fine-tuned on catalogue periods and scored over the 2,204 stars the catalogue folds;
-the thinned rows are not retrained. Video is trained on RepCount only and evaluated without
+Survey 2 is a second set of irregular recordings: the model is fine-tuned on its reference
+periods and scored over the 2,204 recordings the reference folds; the thinned rows are not
+retrained. Video is trained on RepCount only and evaluated without
 fine-tuning; "best other" is FRRC, the lowest published MAE among exemplar-free counters
 trained on RepCount. LS: Lomb-Scargle; OBO: off-by-one accuracy.
 
@@ -159,7 +160,7 @@ supervision, and the distributional head matters most.
 ## Gallery
 
 <details open>
-<summary><b>dm-dt images of one real TESS recording per class</b> (triangles mark P*, 2P* and 3P* of the reference period)</summary>
+<summary><b>dm-dt images of one real recording per class</b> (triangles mark P*, 2P* and 3P* of the reference period)</summary>
 <br>
 <img src="assets/gallery_dmdt.png" width="100%" alt="dm-dt images per class">
 </details>
@@ -183,7 +184,7 @@ supervision, and the distributional head matters most.
 </details>
 
 <details>
-<summary><b>Other domains: video, tides, a second stellar survey, circadian genes</b></summary>
+<summary><b>Other domains: video, tides, a second survey, circadian genes</b></summary>
 <br>
 <img src="assets/gallery_domains.png" width="100%" alt="Other domains">
 </details>
@@ -205,7 +206,7 @@ Data and outputs are not stored in the repository. All paths resolve through
 [`dmdt_period/paths.py`](dmdt_period/paths.py):
 
 ```bash
-export DMDT_DATA_ROOT=/path/to/data       # light curves and network-input caches
+export DMDT_DATA_ROOT=/path/to/data       # raw series and network-input caches
 export DMDT_OUTPUT_ROOT=/path/to/outputs  # checkpoints, predictions, reports
 ```
 
@@ -215,8 +216,8 @@ the tokens `${data_root}`, `${output_root}` and `${project_root}`.
 
 | Input | Source |
 |---|---|
-| Synthetic training corpus | Difficulty-calibrated TESS light curves with exact periods (Lohia & Mahabal 2026, [Zenodo record 23195170](https://zenodo.org/records/23195170)). [`dmdt_period/data/convert.py`](dmdt_period/data/convert.py) converts it to the training layout. |
-| Real TESS light curves | One sector per star, stored as `tess_combined.h5` under the data root. Not redistributed here. |
+| Synthetic training corpus | Difficulty-calibrated synthetic series with exact periods (Lohia & Mahabal 2026, [Zenodo record 23195170](https://zenodo.org/records/23195170)). [`dmdt_period/data/convert.py`](dmdt_period/data/convert.py) converts it to the training layout. |
+| Real recordings | The real-recording file `paths.artifact("real_bank")` under the data root. Not redistributed here. |
 
 `paths.artifact(name)` lists every file the scripts expect under the data root.
 
@@ -260,7 +261,7 @@ PeriodRegression/
 │   ├── data/          # dm-dt channels (features, gpu_ops, ch1_fused), caches, data loading
 │   ├── model/         # network and HL-Gauss period head (dmdtnet.py, losses.py)
 │   ├── processor/     # training loop and metrics
-│   ├── fold/          # fold statistic θ (pdm.py), light-curve hygiene
+│   ├── fold/          # fold statistic θ (pdm.py), input cleaning
 │   ├── train.py       # training entry point
 │   ├── eval_real.py   # inference on real recordings
 │   └── paths.py       # data and output roots
